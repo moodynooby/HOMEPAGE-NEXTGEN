@@ -1,8 +1,11 @@
 import PropTypes from "prop-types";
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import CollectionHeader from "@/components/CollectionHeader";
 import Header from "@/components/Header";
+import SiteFooter from "@/components/SiteFooter";
 import { githubRepoUrl } from "@/config/site";
+import usePageTitle from "@/hooks/usePageTitle";
 import useTechRadarData from "@/hooks/useTechRadarData";
 
 const RADAR_SIZE = 800;
@@ -25,6 +28,7 @@ const QUAD_ANGLES = [
 export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 	const location = useLocation();
 	const isStandalone = showAppBar || location?.pathname === "/radar";
+	usePageTitle(isStandalone ? "Tech Stack Radar" : null);
 
 	const {
 		rings: rawRings,
@@ -392,38 +396,28 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 
 	if (isStandalone) {
 		return (
-			<div style={{ minHeight: "100vh", paddingBottom: "3rem" }}>
+			<div className="ia-page-shell">
 				<Header />
 				<main
 					id="main-content"
-					className="editorial-container"
-					style={{ paddingTop: "3rem", paddingBottom: "4rem" }}
+					className="ia-collection"
+					style={{ paddingBottom: "30px" }}
 				>
-					<div
-						style={{
-							borderBottom: "1px solid var(--color-border)",
-							paddingBottom: "1.5rem",
-							marginBottom: "2rem",
-						}}
-					>
-						<p className="editorial-meta">Dynamic Technology Assessment</p>
-						<h1
-							className="editorial-headline"
-							style={{ fontSize: "2.75rem", margin: "0.25rem 0" }}
-						>
-							Tech Stack Radar
-						</h1>
-						<p
-							className="editorial-body text-secondary"
-							style={{ maxWidth: "60ch", marginBottom: 0 }}
-						>
-							An interactive, four-quadrant catalog of languages, frameworks,
-							tools, and cloud platforms — dynamically synced with GitHub
-							language tags and project repositories.
-						</p>
-					</div>
+					<CollectionHeader
+						eyebrow="Tech Radar"
+						title="Tech Stack Radar"
+						description="An interactive, four-quadrant catalog of languages, frameworks, tools, and cloud platforms — dynamically synced with GitHub language tags and project repositories. Placement is based on evidence, vibes, and how recently something broke in production."
+						meta={[
+							{ label: "Identifier", value: "collection:tech-radar" },
+							{ label: "Mediatype", value: "dataset" },
+							{ label: "Update", value: "when GitHub feels like it" },
+							{ label: "Rights", value: "opinions" },
+						]}
+						note="The Hold ring is not a failure. It is a retirement home with excellent Wi-Fi. Technologies may move between rings without notice, usually after a rewrite."
+					/>
 					{content}
 				</main>
+				<SiteFooter />
 			</div>
 		);
 	}

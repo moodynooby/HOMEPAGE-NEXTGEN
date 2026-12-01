@@ -1,6 +1,6 @@
 # Manas Doshi — Portfolio
 
-An editorial "living archive" of browser extensions, web apps, games and experiments. Built with React 19, Vite 8 and the Astryx design system.
+An editorial "living archive" of browser extensions, web apps, games and experiments. Built with React 19 and Vite 8.
 
 ## Getting started
 
@@ -38,5 +38,5 @@ The pre-commit hook runs lint, typecheck and tests.
 ## Where things live
 
 - **Portfolio content** — `src/content/*.json`. Add projects to `projects.json`; the UI is a thin layer over this data. See [AGENTS.md](./AGENTS.md) for the content model.
-- **Design rules** — [DESIGN.md](./DESIGN.md). Palette values are authored once in `src/theme/palette.js`; a build step emits CSS custom properties, and the Astryx theme is derived from the same map.
+- **Design rules** — [DESIGN.md](./DESIGN.md). Palette values are authored once in `src/theme/palette.js`; a build step emits CSS custom properties, which `src/index.css` maps onto the IA tokens the pages render.
 - **Data/state logic** — `src/hooks/`. Components in `src/components/` are mostly presentation; page-level components orchestrate hooks and presentational pieces.

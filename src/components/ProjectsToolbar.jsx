@@ -1,4 +1,4 @@
-import { RotateCcw as RestartAlt, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import PropTypes from "prop-types";
 import { FILTER_ALL, FILTER_BOOKMARKED, SORT_OPTIONS } from "@/config/ledger";
 
@@ -15,145 +15,57 @@ export default function ProjectsToolbar({
 	categoryCounts,
 	bookmarks,
 	totalProjects,
+	filteredCount,
 	allLanguages,
-	activeFiltersCount,
-	handleResetFilters,
 }) {
 	return (
 		<>
-			<div
-				style={{
-					display: "flex",
-					alignItems: "baseline",
-					justifyContent: "space-between",
-					flexWrap: "wrap",
-					gap: "0.5rem",
-					borderBottom: "1px solid var(--color-border)",
-					paddingBottom: "1.5rem",
-					marginBottom: "2rem",
-				}}
-			>
-				<div className="flex items-center gap-4">
-					<h1 className="editorial-headline" style={{ margin: 0 }}>
-						The Project Ledger
-					</h1>
-					{activeFiltersCount > 0 && (
-						<span
-							className="badge"
-							style={{
-								background: "var(--color-primary)",
-								color: "var(--color-background-body)",
-								padding: "2px 8px",
-								fontSize: "0.72rem",
-								fontWeight: 600,
-								fontFamily: "var(--font-family-code)",
-							}}
-						>
-							{activeFiltersCount}
-						</span>
-					)}
-				</div>
-				<div className="flex items-center gap-4">
-					{activeFiltersCount > 0 && (
-						<button
-							type="button"
-							onClick={handleResetFilters}
-							className="btn btn-outlined btn-sm inline-flex items-center gap-1"
-						>
-							<RestartAlt size={14} />
-							<span>Reset All Filters</span>
-						</button>
-					)}
-					<p className="editorial-meta" style={{ margin: 0 }}>
-						A running index of shipped work
-					</p>
-				</div>
+			<div className="ia-ledger-head">
+				<h2 className="ia-ledger-title">The Project Ledger</h2>
+				<p className="ia-ledger-count">
+					{filteredCount} of {totalProjects} items
+				</p>
 			</div>
+			<p className="ia-ledger-note">
+				A running index of shipped work · some records incomplete
+			</p>
 
-			<div
-				style={{
-					display: "flex",
-					flexWrap: "wrap",
-					gap: "1rem",
-					marginBottom: "2rem",
-					alignItems: "flex-end",
-				}}
-			>
-				<div
-					style={{
-						position: "relative",
-						maxWidth: "560px",
-						flex: "1 1 300px",
-					}}
-				>
-					<Search
-						size={16}
-						style={{
-							position: "absolute",
-							left: "12px",
-							top: "50%",
-							transform: "translateY(-50%)",
-							color: "var(--color-text-secondary)",
-							pointerEvents: "none",
-						}}
-					/>
+			<div className="projects-toolbar">
+				<label className="projects-toolbar__search">
+					<Search size={15} aria-hidden="true" />
 					<input
 						type="search"
 						value={searchQuery}
 						onChange={(event) => setSearchQuery(event.target.value)}
 						placeholder="Filter by name, tagline, or technology"
 						aria-label="Search projects"
-						className="input"
-						style={{ paddingLeft: "36px", width: "100%" }}
+						className="projects-toolbar__input"
 					/>
-				</div>
+				</label>
 
-				<div
-					style={{
-						display: "flex",
-						flexDirection: "column",
-						gap: "4px",
-						minWidth: "200px",
-					}}
-				>
-					<label
-						id="sort-select-label"
-						htmlFor="sort-select"
-						style={{
-							fontFamily: "var(--font-family-code)",
-							fontSize: "0.72rem",
-							letterSpacing: "0.1em",
-							textTransform: "uppercase",
-							color: "var(--color-text-secondary)",
-						}}
-					>
-						Sort By
+				<div className="projects-toolbar__sort">
+					<label htmlFor="sort-select" className="projects-toolbar__label">
+						Sort by
 					</label>
 					<select
 						id="sort-select"
-						aria-labelledby="sort-select-label"
-						aria-label="Sort By"
+						aria-label="Sort by"
 						value={sortBy}
-						onChange={(e) => setSortBy(e.target.value)}
-						className="select w-full"
+						onChange={(event) => setSortBy(event.target.value)}
+						className="select projects-toolbar__select"
 					>
-						{SORT_OPTIONS.map((opt) => (
-							<option key={opt} value={opt}>
-								{opt}
+						{SORT_OPTIONS.map((option) => (
+							<option key={option} value={option}>
+								{option}
 							</option>
 						))}
 					</select>
 				</div>
 			</div>
 
-			<div className="mb-4">
-				<p
-					className="editorial-meta"
-					style={{ display: "block", marginBottom: "0.5rem" }}
-				>
-					Categories
-				</p>
-				<div className="flex flex-wrap gap-2">
+			<div className="projects-toolbar__group">
+				<p className="projects-toolbar__label">Categories</p>
+				<div className="projects-toolbar__chips">
 					{categories.map((category) => {
 						let count = 0;
 						if (category === FILTER_ALL) {
@@ -174,6 +86,7 @@ export default function ProjectsToolbar({
 								key={category}
 								onClick={() => setActiveCategory(category)}
 								className={`chip ${isActive ? "chip-primary" : ""}`}
+								aria-pressed={isActive}
 							>
 								{label}
 							</button>
@@ -183,24 +96,20 @@ export default function ProjectsToolbar({
 			</div>
 
 			{allLanguages.length > 0 && (
-				<div style={{ marginBottom: "3rem" }}>
-					<p
-						className="editorial-meta"
-						style={{ display: "block", marginBottom: "0.5rem" }}
-					>
-						Technologies / Languages
-					</p>
-					<div className="flex flex-wrap gap-2">
-						{allLanguages.map((lang) => {
-							const isSelected = selectedLanguages.includes(lang);
+				<div className="projects-toolbar__group projects-toolbar__group--last">
+					<p className="projects-toolbar__label">Technologies / Languages</p>
+					<div className="projects-toolbar__chips">
+						{allLanguages.map((language) => {
+							const isSelected = selectedLanguages.includes(language);
 							return (
 								<button
 									type="button"
-									key={lang}
-									onClick={() => toggleLanguage(lang)}
+									key={language}
+									onClick={() => toggleLanguage(language)}
 									className={`chip chip-sm ${isSelected ? "chip-primary" : ""}`}
+									aria-pressed={isSelected}
 								>
-									{lang}
+									{language}
 								</button>
 							);
 						})}
@@ -224,7 +133,6 @@ ProjectsToolbar.propTypes = {
 	categoryCounts: PropTypes.object.isRequired,
 	bookmarks: PropTypes.array.isRequired,
 	totalProjects: PropTypes.number.isRequired,
+	filteredCount: PropTypes.number.isRequired,
 	allLanguages: PropTypes.arrayOf(PropTypes.string).isRequired,
-	activeFiltersCount: PropTypes.number.isRequired,
-	handleResetFilters: PropTypes.func.isRequired,
 };

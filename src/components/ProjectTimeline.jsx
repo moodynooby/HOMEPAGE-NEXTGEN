@@ -6,7 +6,7 @@ import TimelineToolbar from "@/components/TimelineToolbar";
 import { FILTER_ALL } from "@/config/ledger";
 import useTimelineFilters from "@/hooks/useTimelineFilters";
 
-export default function ProjectTimeline({ limit = null }) {
+export default function ProjectTimeline({ limit = null, compact = false }) {
 	const {
 		projectConfig,
 		totalMilestones,
@@ -27,60 +27,97 @@ export default function ProjectTimeline({ limit = null }) {
 
 	return (
 		<div
-			className="card"
+			className={compact ? "project-timeline--compact" : "card"}
 			data-testid="project-timeline"
-			style={{
-				padding: "1.5rem",
-				border: "1px solid var(--color-border)",
-				background:
-					"color-mix(in srgb, var(--color-background-surface) 60%, transparent)",
-				position: "relative",
-			}}
+			style={
+				compact
+					? { position: "relative" }
+					: {
+							padding: "1.5rem",
+							border: "1px solid var(--color-border)",
+							background:
+								"color-mix(in srgb, var(--color-background-surface) 60%, transparent)",
+							position: "relative",
+						}
+			}
 		>
-			<TimelineToolbar
-				sortDesc={sortDesc}
-				setSortDesc={setSortDesc}
-				handleResetFilters={resetFilters}
-				selectedProject={selectedProject}
-				setSelectedProject={setSelectedProject}
-				searchQuery={searchQuery}
-				setSearchQuery={setSearchQuery}
-				projectFilterOptions={projectFilterOptions}
-				totalProjects={Object.keys(projectConfig).length}
-			/>
+			{!compact && (
+				<>
+					<TimelineToolbar
+						sortDesc={sortDesc}
+						setSortDesc={setSortDesc}
+						handleResetFilters={resetFilters}
+						selectedProject={selectedProject}
+						setSelectedProject={setSelectedProject}
+						searchQuery={searchQuery}
+						setSearchQuery={setSearchQuery}
+						projectFilterOptions={projectFilterOptions}
+						totalProjects={Object.keys(projectConfig).length}
+					/>
 
-			<hr className="editorial-divider mb-6" />
+					<hr className="editorial-divider" />
 
-			<div className="flex justify-between items-center mb-4">
-				<span className="editorial-meta">
-					Showing {filteredMilestones.length} of {totalMilestones} milestones
-					{selectedProject !== FILTER_ALL && ` in ${selectedProject}`}
-					{searchQuery && ` matching "${searchQuery}"`}
-				</span>
-				<span className="editorial-meta italic">
-					Click any card to open changelog details
-				</span>
-			</div>
+					<div
+						style={{
+							display: "flex",
+							justifyContent: "space-between",
+							alignItems: "center",
+							flexWrap: "wrap",
+							gap: "8px",
+							marginBottom: "1rem",
+						}}
+					>
+						<span className="editorial-meta">
+							Showing {Math.min(visibleCount, filteredMilestones.length)} of{" "}
+							{totalMilestones} milestones
+							{selectedProject !== FILTER_ALL && ` in ${selectedProject}`}
+							{searchQuery && ` matching "${searchQuery}"`}
+						</span>
+						<span className="editorial-meta">
+							Click any card to open changelog details
+						</span>
+					</div>
+				</>
+			)}
 
 			{filteredMilestones.length === 0 ? (
 				<div
 					style={{
-						padding: "3rem 1rem",
+						padding: "2rem 1rem",
 						textAlign: "center",
-						border: "1px dashed var(--color-border)",
+						border: "1px solid var(--color-border)",
+						background: "var(--color-background-surface)",
 					}}
 				>
-					<p className="editorial-body text-secondary mb-4">
-						No milestones found matching your filters.
-					</p>
-					<button
-						type="button"
-						onClick={resetFilters}
-						className="btn btn-outlined btn-sm inline-flex items-center gap-1"
-					>
-						<RotateCcw size={14} />
-						<span>Clear Filters</span>
-					</button>
+					{searchQuery || selectedProject !== FILTER_ALL ? (
+						<>
+							<p
+								className="editorial-body"
+								style={{
+									color: "var(--color-text-secondary)",
+									marginBottom: "0.75rem",
+								}}
+							>
+								No milestones found matching your filters.
+							</p>
+							<button
+								type="button"
+								onClick={resetFilters}
+								className="btn btn-outlined btn-sm"
+							>
+								<RotateCcw size={14} />
+								<span>Clear Filters</span>
+							</button>
+						</>
+					) : (
+						<p
+							className="editorial-meta"
+							style={{ margin: 0, color: "var(--color-text-secondary)" }}
+						>
+							Accession records are temporarily unavailable (GitHub API rate
+							limit).
+						</p>
+					)}
 				</div>
 			) : (
 				<div
@@ -100,7 +137,13 @@ export default function ProjectTimeline({ limit = null }) {
 						}}
 					/>
 
-					<div className="flex flex-col gap-4">
+					<div
+						style={{
+							display: "flex",
+							flexDirection: "column",
+							gap: "14px",
+						}}
+					>
 						{filteredMilestones.slice(0, visibleCount).map((milestone) => (
 							<MilestoneCard
 								key={milestone.id}
@@ -148,4 +191,5 @@ export default function ProjectTimeline({ limit = null }) {
 
 ProjectTimeline.propTypes = {
 	limit: PropTypes.number,
+	compact: PropTypes.bool,
 };

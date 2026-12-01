@@ -9,30 +9,16 @@ export default function LandingSection({
 	children,
 }) {
 	return (
-		<section
-			className="editorial-container"
-			id={id}
-			style={{ marginTop: "4.5rem" }}
-		>
-			<h2 className="editorial-section-title text-center mb-2">{title}</h2>
-			<p
-				className="editorial-body"
-				style={{
-					textAlign: "center",
-					fontStyle: "italic",
-					color: "var(--color-text-secondary)",
-					marginBottom: "2.5rem",
-				}}
-			>
-				{description}
-			</p>
+		<section className="editorial-container ia-landing-section" id={id}>
+			<h2>{title}</h2>
+			<p>{description}</p>
 			<Suspense
 				fallback={
 					<div
 						style={{
 							display: "flex",
 							justifyContent: "center",
-							padding: "4rem 0",
+							padding: "3rem 0",
 						}}
 						role="status"
 						aria-label={loadingLabel}

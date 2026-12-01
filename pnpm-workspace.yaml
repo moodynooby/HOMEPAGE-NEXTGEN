@@ -1,3 +1,2 @@
 allowBuilds:
-  '@astryxdesign/core': true
   lefthook: true

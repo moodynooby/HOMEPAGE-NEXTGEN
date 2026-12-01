@@ -11,9 +11,7 @@ export default function ProjectByline({ project, repoStats, addonStats }) {
 				columnGap: "1.5rem",
 				rowGap: "0.5rem",
 				borderTop: "1px solid var(--color-border)",
-				borderBottom: "1px solid var(--color-border)",
-				padding: "1rem 0",
-				marginBottom: "2rem",
+				padding: "0.85rem 0 0",
 			}}
 		>
 			{repoStats?.year && (

@@ -27,48 +27,48 @@ export default function useLandingStats() {
 	useEffect(() => {
 		let mounted = true;
 
-		Promise.all({
-			stats: fetchUserStats(SITE_OWNER),
-			addons: Promise.all(
-				addonIds.map((addonId) => fetchAddonMetadata(addonId)),
-			),
-			repos: Promise.all(
+		Promise.all([
+			fetchUserStats(SITE_OWNER),
+			Promise.all(addonIds.map((addonId) => fetchAddonMetadata(addonId))),
+			Promise.all(
 				featuredProjects.map((project) =>
 					fetchRepoMetadata(project.githubName),
 				),
 			),
-		}).then(({ stats, addons, repos }) => {
-			if (!mounted) return;
-			setGithubStats(stats);
+		])
+			.then(([stats, addons, repos]) => {
+				if (!mounted) return;
+				setGithubStats(stats);
 
-			const addonById = new Map(
-				addonIds.map((addonId, index) => [addonId, addons[index]]),
-			);
-			const resolvedAddons = addons.filter(Boolean);
+				const addonById = new Map(
+					addonIds.map((addonId, index) => [addonId, addons[index]]),
+				);
+				const resolvedAddons = addons.filter(Boolean);
 
-			setAddonStats({
-				totalUsers: resolvedAddons.reduce(
-					(total, addon) => total + (addon.averageDailyUsers || 0),
-					0,
-				),
-				totalDownloads: resolvedAddons.reduce(
-					(total, addon) => total + (addon.weeklyDownloads || 0),
-					0,
-				),
-				addonCount: resolvedAddons.length,
-			});
+				setAddonStats({
+					totalUsers: resolvedAddons.reduce(
+						(total, addon) => total + (addon.averageDailyUsers || 0),
+						0,
+					),
+					totalDownloads: resolvedAddons.reduce(
+						(total, addon) => total + (addon.weeklyDownloads || 0),
+						0,
+					),
+					addonCount: resolvedAddons.length,
+				});
 
-			setFeaturedMeta(
-				featuredProjects.reduce((metadata, project, index) => {
-					metadata[project.githubName] = repos[index] || {};
-					if (project.addonId) {
-						metadata[project.githubName].addon =
-							addonById.get(project.addonId) || null;
-					}
-					return metadata;
-				}, {}),
-			);
-		});
+				setFeaturedMeta(
+					featuredProjects.reduce((metadata, project, index) => {
+						metadata[project.githubName] = repos[index] || {};
+						if (project.addonId) {
+							metadata[project.githubName].addon =
+								addonById.get(project.addonId) || null;
+						}
+						return metadata;
+					}, {}),
+				);
+			})
+			.catch(() => {});
 
 		return () => {
 			mounted = false;

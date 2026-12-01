@@ -1,9 +1,12 @@
 import { ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import PropTypes from "prop-types";
-
+import { Link, useSearchParams } from "react-router-dom";
+import CollectionHeader from "@/components/CollectionHeader";
 import Header from "@/components/Header";
+import SiteFooter from "@/components/SiteFooter";
 import { socialEntries } from "@/content/socialLinks";
+import usePageTitle from "@/hooks/usePageTitle";
 
 function LinkRow({ link, alt, Icon }) {
 	return (
@@ -30,35 +33,66 @@ LinkRow.propTypes = {
 };
 
 export default function LinkTree() {
+	usePageTitle("Directory");
 	const shouldReduceMotion = useReducedMotion();
+	const [searchParams] = useSearchParams();
+	const linksOnly = searchParams.get("view") === "links";
 
 	return (
-		<div>
-			<Header />
+		<div className="ia-page-shell">
+			{!linksOnly && <Header />}
 
-			<motion.div
-				initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-				animate={{ opacity: 1, y: 0 }}
-				transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.6 }}
+			<main
+				className="ia-collection"
+				id="main-content"
+				style={
+					linksOnly
+						? { maxWidth: "620px", paddingTop: "36px", paddingBottom: "36px" }
+						: undefined
+				}
 			>
-				<main className="directory-container">
-					<p className="editorial-meta mb-2">Index · Directory</p>
-					<h1 className="editorial-headline mb-4">Connected Profiles</h1>
-					<p className="editorial-body directory-intro mb-8">
-						A simple directory of places where my work, writing, and ongoing
-						projects can be found.
+				{linksOnly && (
+					<p className="ia-crumbs" style={{ marginBottom: "16px" }}>
+						<Link to="/">← Archive</Link>
 					</p>
+				)}
+				{!linksOnly && (
+					<motion.div
+						initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+						animate={{ opacity: 1, y: 0 }}
+						transition={
+							shouldReduceMotion ? { duration: 0 } : { duration: 0.5 }
+						}
+					>
+						<CollectionHeader
+							eyebrow="Directory"
+							title="Connected Profiles"
+							description="A directory of places where my work, writing, and ongoing projects can be found. All links point outward, as is traditional for archives that have given up on keeping things."
+							meta={[
+								{ label: "Identifier", value: "collection:directory" },
+								{
+									label: "Entries",
+									value: `${socialEntries.length} external links`,
+								},
+								{ label: "Mediatype", value: "directory" },
+								{ label: "Rights", value: "varies by destination" },
+							]}
+							note="We are not responsible for the content of external sites. We are barely responsible for the content of this one."
+						/>
+					</motion.div>
+				)}
 
+				<div className="directory-container">
 					<div>
 						{socialEntries.map((social, index) => (
 							<motion.div
 								key={social.alt}
-								initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+								initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
 								animate={{ opacity: 1, y: 0 }}
 								transition={
 									shouldReduceMotion
 										? { duration: 0 }
-										: { delay: index * 0.06, duration: 0.45 }
+										: { delay: index * 0.05, duration: 0.4 }
 								}
 							>
 								<LinkRow
@@ -68,10 +102,11 @@ export default function LinkTree() {
 								/>
 							</motion.div>
 						))}
-						<hr className="editorial-divider" />
 					</div>
-				</main>
-			</motion.div>
+				</div>
+			</main>
+
+			{!linksOnly && <SiteFooter />}
 		</div>
 	);
 }

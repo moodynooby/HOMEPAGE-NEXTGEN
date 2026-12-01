@@ -1,7 +1,7 @@
 import PropTypes from "prop-types";
 import { chromeStatsTrendsUrl } from "@/config/site";
 
-export default function UsageTrends({ project, effectiveMode }) {
+export default function UsageTrends({ project }) {
 	return (
 		<div
 			style={{
@@ -23,7 +23,7 @@ export default function UsageTrends({ project, effectiveMode }) {
 				}}
 			>
 				<iframe
-					src={chromeStatsTrendsUrl(project.chromeStatsId, effectiveMode)}
+					src={chromeStatsTrendsUrl(project.chromeStatsId)}
 					title={`${project.githubName} usage trends`}
 					style={{
 						position: "absolute",
@@ -47,5 +47,4 @@ export default function UsageTrends({ project, effectiveMode }) {
 
 UsageTrends.propTypes = {
 	project: PropTypes.object.isRequired,
-	effectiveMode: PropTypes.string,
 };

@@ -8,7 +8,6 @@ import {
 	useBookmarksContext,
 } from "@/contexts/BookmarksContext";
 import "@testing-library/jest-dom";
-import { ThemeContextProvider } from "@/contexts/ThemeContext";
 
 Object.defineProperty(window, "matchMedia", {
 	writable: true,
@@ -65,11 +64,9 @@ vi.mock("@/utils/githubUtils", async (importOriginal) => {
 
 const renderWithProviders = (ui) => {
 	return render(
-		<ThemeContextProvider>
-			<BookmarksContextProvider>
-				<MemoryRouter>{ui}</MemoryRouter>
-			</BookmarksContextProvider>
-		</ThemeContextProvider>,
+		<BookmarksContextProvider>
+			<MemoryRouter>{ui}</MemoryRouter>
+		</BookmarksContextProvider>,
 	);
 };
 
@@ -187,18 +184,13 @@ describe("Bookmarks Feature", () => {
 
 	test("ProjectDetail allows bookmarking from header", async () => {
 		render(
-			<ThemeContextProvider>
-				<BookmarksContextProvider>
-					<MemoryRouter initialEntries={["/projects/test-project-1"]}>
-						<Routes>
-							<Route
-								path="/projects/:projectName"
-								element={<ProjectDetail />}
-							/>
-						</Routes>
-					</MemoryRouter>
-				</BookmarksContextProvider>
-			</ThemeContextProvider>,
+			<BookmarksContextProvider>
+				<MemoryRouter initialEntries={["/projects/test-project-1"]}>
+					<Routes>
+						<Route path="/projects/:projectName" element={<ProjectDetail />} />
+					</Routes>
+				</MemoryRouter>
+			</BookmarksContextProvider>,
 		);
 
 		const bookmarkBtn = await screen.findByRole("button", {

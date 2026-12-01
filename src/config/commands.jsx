@@ -3,12 +3,6 @@ import { JUMP_SECTIONS } from "@/config/sections";
 import { HELP_SHORTCUT } from "@/config/shortcuts";
 import { emailLink, socialCommands } from "@/content/socialLinks";
 import { NAV_ITEMS } from "@/routes";
-import {
-	THEME_MODE_ICONS,
-	THEME_MODE_LABELS,
-	THEME_MODE_SHORTCUTS,
-	THEME_MODES,
-} from "@/theme/themeConfig";
 
 const icon = (Icon, size = 16) =>
 	Icon ? <Icon size={size} strokeWidth={1.5} /> : null;
@@ -35,7 +29,6 @@ function buildSearchPresets(projects = []) {
 
 export function buildCommandActions({
 	navigate,
-	setMode,
 	setShortcutsOpen,
 	handleJumpToSection,
 	copyToClipboard,
@@ -49,15 +42,6 @@ export function buildCommandActions({
 		keywords: item.keywords,
 		perform: () => navigate(item.path),
 		icon: icon(item.icon),
-	}));
-
-	const themeActions = THEME_MODES.map((mode) => ({
-		id: `theme-${mode}`,
-		name: `Theme: ${THEME_MODE_LABELS[mode]}`,
-		shortcut: THEME_MODE_SHORTCUTS[mode],
-		keywords: `theme-${mode}-mode`,
-		perform: () => setMode(mode),
-		icon: icon(THEME_MODE_ICONS[mode]),
 	}));
 
 	const searchActions = buildSearchPresets(projects).map((preset) => ({
@@ -87,7 +71,6 @@ export function buildCommandActions({
 
 	return [
 		...navActions,
-		...themeActions,
 		{
 			id: "shortcuts",
 			name: "Keyboard Shortcuts",

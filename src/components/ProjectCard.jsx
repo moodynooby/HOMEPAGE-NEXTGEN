@@ -3,17 +3,39 @@ import {
 	Bookmark,
 	Bug,
 	Download,
+	FolderGit2,
 	HardDrive,
 	Star,
 	Tag,
 } from "lucide-react";
 import { motion } from "motion/react";
 import PropTypes from "prop-types";
+import { useState } from "react";
 import { Link as RouterLink } from "react-router-dom";
 import { useBookmarksContext } from "@/contexts/BookmarksContext";
 import useProjectHealth from "@/hooks/useProjectHealth";
 
 const ACTIVE_PROJECT_WINDOW_MS = 30 * 24 * 60 * 60 * 1000;
+
+function LedgerThumb({ src }) {
+	const [failed, setFailed] = useState(!src);
+
+	if (failed) {
+		return (
+			<span className="ledger-thumb__fallback" aria-hidden="true">
+				<FolderGit2 size={24} strokeWidth={1.25} />
+			</span>
+		);
+	}
+
+	return (
+		<img src={src} alt="" loading="lazy" onError={() => setFailed(true)} />
+	);
+}
+
+LedgerThumb.propTypes = {
+	src: PropTypes.string,
+};
 
 export default function ProjectCard({
 	project,
@@ -54,14 +76,17 @@ export default function ProjectCard({
 				)}
 
 				<div className="ledger-thumb">
-					<img src={project.githubImg} alt="" loading="lazy" />
+					<LedgerThumb src={project.githubImg} />
 				</div>
 
 				<div className="ledger-info">
 					<h5 className="ledger-title">
 						{project.githubName}
 						{health && (
-							<span title={statusLabel} className="inline-flex items-center">
+							<span
+								title={statusLabel}
+								style={{ display: "inline-flex", alignItems: "center" }}
+							>
 								<span
 									className="status-dot"
 									style={{ backgroundColor: statusColor }}
@@ -93,7 +118,9 @@ export default function ProjectCard({
 								/>
 								<span>
 									{project.addonMetadata.averageDailyUsers.toLocaleString()}{" "}
-									users
+									{project.addonMetadata.averageDailyUsers === 1
+										? "user"
+										: "users"}
 								</span>
 							</span>
 						)}

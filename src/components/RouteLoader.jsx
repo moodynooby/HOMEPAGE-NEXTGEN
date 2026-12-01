@@ -14,6 +14,9 @@ export default function RouteLoader() {
 			className="route-loader-screen"
 		>
 			<span className="overline">Loading page…</span>
+			<span className="route-loader-joke">
+				Retrieving item from the archive. Please do not tap the glass.
+			</span>
 			<div className="route-loader-bar" aria-hidden="true" />
 		</motion.div>
 	);

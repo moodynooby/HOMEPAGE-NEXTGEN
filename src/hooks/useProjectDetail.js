@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { SITE_TITLE } from "@/config/site";
+import { SITE_DEFAULT_TITLE, SITE_TITLE } from "@/config/site";
 import { CACHE_ENTRIES } from "@/config/storage";
 import { readCacheEntry, writeCacheEntry } from "@/utils/cache";
 import { fetchAddonMetadata, fetchRepoMetadata } from "@/utils/githubUtils";
@@ -20,10 +20,9 @@ export default function useProjectDetail(project) {
 
 	useEffect(() => {
 		if (!project) return undefined;
-		const previousTitle = document.title;
 		document.title = `${project.githubName} — ${SITE_TITLE}`;
 		return () => {
-			document.title = previousTitle;
+			document.title = SITE_DEFAULT_TITLE;
 		};
 	}, [project]);
 

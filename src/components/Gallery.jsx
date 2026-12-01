@@ -7,7 +7,10 @@ import Thumbnails from "yet-another-react-lightbox/plugins/thumbnails";
 import Video from "yet-another-react-lightbox/plugins/video";
 import "yet-another-react-lightbox/styles.css";
 import "yet-another-react-lightbox/plugins/thumbnails.css";
+import CollectionHeader from "@/components/CollectionHeader";
 import Header from "@/components/Header";
+import SiteFooter from "@/components/SiteFooter";
+import usePageTitle from "@/hooks/usePageTitle";
 import {
 	cld,
 	fetchAllMediaByTag,
@@ -19,6 +22,7 @@ import {
 const GALLERY_TAG = "gallery";
 
 export default function Gallery({ limit, showAppBar = true }) {
+	usePageTitle(showAppBar ? "The Visual Archive" : null);
 	const [media, setMedia] = useState([]);
 	const [loading, setLoading] = useState(true);
 	const [lightboxOpen, setLightboxOpen] = useState(false);
@@ -55,104 +59,132 @@ export default function Gallery({ limit, showAppBar = true }) {
 
 	if (loading) {
 		return (
-			<div className="flex justify-center items-center py-8">
-				<span className="spinner" />
-			</div>
+			<p className="editorial-meta" style={{ padding: "1.5rem 0" }}>
+				Loading digitized media…
+			</p>
+		);
+	}
+
+	const isCompactGrid = media.length > 0 && media.length <= 3;
+
+	const grid = (
+		<div
+			className={`gallery-grid${isCompactGrid ? " gallery-grid--compact" : ""}`}
+		>
+			{media.map((item, index) => {
+				const isLarge = !isCompactGrid && (index % 7 === 0 || index % 11 === 0);
+				const isTall = !isCompactGrid && index % 5 === 0;
+				const imageWidth = isLarge ? 800 : 400;
+				const imageHeight = isTall ? 800 : isLarge ? 600 : 400;
+				const itemLabel = `${item.resource_type === "video" ? "Moving image" : "Still image"} (${new Date(item.created_at).getFullYear()})`;
+
+				const cldMedia = thumbnailImage(
+					item.public_id,
+					imageWidth,
+					imageHeight,
+				);
+
+				return (
+					<motion.div
+						key={item.public_id}
+						role="button"
+						tabIndex={0}
+						aria-label={`Open ${itemLabel} in lightbox`}
+						initial={{ opacity: 0 }}
+						whileInView={{ opacity: 1 }}
+						viewport={{ once: true }}
+						transition={{
+							duration: 0.4,
+							delay: Math.min(index, 8) * 0.03,
+						}}
+						onClick={() => handleMediaClick(index)}
+						onKeyDown={(event) => {
+							if (event.key === "Enter" || event.key === " ") {
+								event.preventDefault();
+								handleMediaClick(index);
+							}
+						}}
+						className={`gallery-item ${isLarge ? "large" : isTall ? "tall" : ""}`}
+					>
+						{item.resource_type === "image" ? (
+							<AdvancedImage cldImg={cldMedia} />
+						) : (
+							<AdvancedVideo
+								cldVid={cld.video(item.public_id)}
+								autoPlay
+								loop
+								muted
+								playsInline
+							/>
+						)}
+
+						<div className="gallery-caption">
+							<span className="overline">
+								{item.resource_type === "video"
+									? "Moving image"
+									: "Still image"}
+								{" · "}
+								{new Date(item.created_at).getFullYear()}
+							</span>
+						</div>
+
+						{item.resource_type === "video" && (
+							<span className="badge gallery-video-badge">▶</span>
+						)}
+					</motion.div>
+				);
+			})}
+		</div>
+	);
+
+	const lightbox = (
+		<Lightbox
+			open={lightboxOpen}
+			close={() => setLightboxOpen(false)}
+			index={lightboxIndex}
+			slides={slides}
+			plugins={[Video, Thumbnails]}
+			thumbnails={{ position: "bottom", width: 120, height: 80 }}
+			video={{
+				controls: true,
+				autoPlay: false,
+				loop: false,
+				muted: false,
+				playsInline: true,
+			}}
+		/>
+	);
+
+	if (!showAppBar) {
+		return (
+			<>
+				<div className="gallery-section-embedded">{grid}</div>
+				{lightbox}
+			</>
 		);
 	}
 
 	return (
-		<>
-			{showAppBar && <Header />}
-			<div
-				className={showAppBar ? "gallery-section" : "gallery-section-embedded"}
-			>
-				<div className="container">
-					{showAppBar && (
-						<motion.div
-							initial={{ opacity: 0, y: 20 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.7 }}
-							className="text-center mb-8"
-						>
-							<h1 className="mb-2">The Visual Archive</h1>
-							<p className="caption text-secondary italic">
-								Captured moments and kinetic studies, preserved for the record.
-							</p>
-						</motion.div>
-					)}
-
-					<div className="gallery-grid">
-						{media.map((item, index) => {
-							const isLarge = index % 7 === 0 || index % 11 === 0;
-							const isTall = index % 5 === 0;
-							const imageWidth = isLarge ? 800 : 400;
-							const imageHeight = isTall ? 800 : isLarge ? 600 : 400;
-
-							const cldMedia = thumbnailImage(
-								item.public_id,
-								imageWidth,
-								imageHeight,
-							);
-
-							return (
-								<motion.div
-									key={item.public_id}
-									initial={{ opacity: 0, scale: 0.97 }}
-									whileInView={{ opacity: 1, scale: 1 }}
-									viewport={{ once: true }}
-									transition={{
-										duration: 0.5,
-										delay: Math.min(index, 8) * 0.04,
-									}}
-									onClick={() => handleMediaClick(index)}
-									className={`gallery-item ${isLarge ? "large" : isTall ? "tall" : ""}`}
-								>
-									{item.resource_type === "image" ? (
-										<AdvancedImage cldImg={cldMedia} />
-									) : (
-										<AdvancedVideo
-											cldVid={cld.video(item.public_id)}
-											autoPlay
-											loop
-											muted
-											playsInline
-										/>
-									)}
-
-									<div className="gallery-caption">
-										<span className="overline">
-											{item.resource_type === "video" ? "Kinetic" : "Static"}
-											{" · "}
-											{new Date(item.created_at).getFullYear()}
-										</span>
-									</div>
-
-									{item.resource_type === "video" && (
-										<span className="badge gallery-video-badge">▶</span>
-									)}
-								</motion.div>
-							);
-						})}
-					</div>
-				</div>
-				<Lightbox
-					open={lightboxOpen}
-					close={() => setLightboxOpen(false)}
-					index={lightboxIndex}
-					slides={slides}
-					plugins={[Video, Thumbnails]}
-					thumbnails={{ position: "bottom", width: 120, height: 80 }}
-					video={{
-						controls: true,
-						autoPlay: false,
-						loop: false,
-						muted: false,
-						playsInline: true,
-					}}
+		<div className="ia-page-shell">
+			<Header />
+			<main className="ia-collection" id="main-content">
+				<CollectionHeader
+					eyebrow="Visual Archive"
+					title="The Visual Archive"
+					description="Photographs and kinetic studies, preserved for the record. None of them have been color-corrected, because history is not a filter."
+					meta={[
+						{ label: "Identifier", value: "collection:visual-archive" },
+						{ label: "Items", value: `${media.length} digitized` },
+						{ label: "Mediatype", value: "image, moving image" },
+						{ label: "Rights", value: "probably mine" },
+					]}
+					note="Digitized at 300 dpi by a scanner that has seen things. The raccoon operating it has been let go. The images have not been retouched, and neither have we."
 				/>
-			</div>
-		</>
+				<div className="gallery-section">{grid}</div>
+			</main>
+			<SiteFooter />
+			{lightbox}
+		</div>
 	);
 }
 

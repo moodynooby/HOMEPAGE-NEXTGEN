@@ -93,8 +93,8 @@ describe("Projects - Filter and Sort", () => {
 		expect(screen.getByText("Project-B")).toBeInTheDocument();
 		expect(screen.queryByText("Project-C")).not.toBeInTheDocument();
 
-		expect(screen.getByText("Reset All Filters")).toBeInTheDocument();
-		fireEvent.click(screen.getByText("Reset All Filters"));
+		expect(screen.getByText("Reset all filters")).toBeInTheDocument();
+		fireEvent.click(screen.getByText("Reset all filters"));
 
 		expect(screen.getByText("Project-A")).toBeInTheDocument();
 		expect(screen.getByText("Project-B")).toBeInTheDocument();

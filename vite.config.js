@@ -51,9 +51,6 @@ export default defineConfig({
 						if (id.includes("motion")) {
 							return "vendor-motion";
 						}
-						if (id.includes("@astryxdesign") || id.includes("@stylexjs")) {
-							return "vendor-astryx";
-						}
 						if (id.includes("lucide-react")) {
 							return "vendor-icons";
 						}

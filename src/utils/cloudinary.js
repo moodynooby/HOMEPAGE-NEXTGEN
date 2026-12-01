@@ -1,7 +1,6 @@
 import { Cloudinary } from "@cloudinary/url-gen";
 import { dpr, format, quality } from "@cloudinary/url-gen/actions/delivery";
-import { fill } from "@cloudinary/url-gen/actions/resize";
-import { autoGravity } from "@cloudinary/url-gen/qualifiers/gravity";
+import { fill, limitFit } from "@cloudinary/url-gen/actions/resize";
 
 const cloudName = "dirxi2gqz";
 
@@ -21,7 +20,7 @@ export const fullImageUrl = (publicId) => fullImage(publicId).toURL();
 export const thumbnailImage = (publicId, width, height) =>
 	cld
 		.image(publicId)
-		.resize(fill().width(width).height(height).gravity(autoGravity()))
+		.resize(limitFit().width(width).height(height))
 		.delivery(format("auto"))
 		.delivery(quality("auto:good"))
 		.delivery(dpr("auto"));

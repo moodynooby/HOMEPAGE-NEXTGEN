@@ -1,44 +1,24 @@
 /**
- * Editorial Monograph Design System Palette
- * Single source of truth for runtime and token colors.
- * Non-negotiable: 0px radius, #38392e ink, #fdffda body surface, no pure black.
+ * "The Personal Archive" palette.
+ *
+ * An Internet Archive-inspired system: plain ink, library blue links, and
+ * honest 1px rules. Light only, like the archive it imitates. The generated
+ * :root layer publishes these values for the site tokens in index.css.
  */
 
-export const LIGHT_PALETTE = {
-	textPrimary: "#38392e",
-	textSecondary: "#7d5d53",
-	accent: "#7d5d53",
-	backgroundBody: "#fdffda",
-	backgroundSurface: "#fdffda",
-	border: "rgba(56, 57, 46, 0.10)",
-	overlayHover: "rgba(56, 57, 46, 0.05)",
-	overlayPressed: "rgba(56, 57, 46, 0.10)",
-	statusActive: "#4caf50",
-	statusMaintenance: "#ff9800",
-	chartAdopt: "#93c47d",
-	chartTrial: "#93d2c6",
-	chartAssess: "#fbcd73",
-	chartHold: "#e06666",
-};
-
-export const DARK_PALETTE = {
-	textPrimary: "#fdffda",
-	textSecondary: "#a6827a",
-	accent: "#a6827a",
-	backgroundBody: "#282a21",
-	backgroundSurface: "#282a21",
-	border: "rgba(253, 255, 218, 0.15)",
-	overlayHover: "rgba(253, 255, 218, 0.06)",
-	overlayPressed: "rgba(253, 255, 218, 0.10)",
-	statusActive: "#4caf50",
-	statusMaintenance: "#ff9800",
-	chartAdopt: "#93c47d",
-	chartTrial: "#93d2c6",
-	chartAssess: "#fbcd73",
-	chartHold: "#e06666",
-};
-
-export const META_THEME_COLORS = {
-	light: LIGHT_PALETTE.backgroundBody,
-	dark: DARK_PALETTE.backgroundBody,
+export const PALETTE = {
+	textPrimary: "#1a1a1a",
+	textSecondary: "#5a5a56",
+	accent: "#33569e",
+	backgroundBody: "#f7f6f2",
+	backgroundSurface: "#ffffff",
+	border: "#c9c8c2",
+	overlayHover: "rgba(26, 26, 26, 0.05)",
+	overlayPressed: "rgba(26, 26, 26, 0.1)",
+	statusActive: "#3f7d4e",
+	statusMaintenance: "#b0731e",
+	chartAdopt: "#6f9457",
+	chartTrial: "#5c9a94",
+	chartAssess: "#c9973c",
+	chartHold: "#a9554b",
 };

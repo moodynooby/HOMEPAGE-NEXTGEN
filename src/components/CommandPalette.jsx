@@ -11,13 +11,11 @@ import { useNavigate } from "react-router-dom";
 import CommandResults from "@/components/CommandResults";
 import ShortcutsDialog from "@/components/ShortcutsDialog";
 import { buildCommandActions } from "@/config/commands";
-import { useThemeContext } from "@/contexts/ThemeContext";
 import useProjectsData from "@/hooks/useProjectsData";
 import useShortcutsModal from "@/hooks/useShortcutsModal";
 
 export default function CommandPalette({ children }) {
 	const navigate = useNavigate();
-	const { setMode } = useThemeContext();
 	const [shortcutsOpen, setShortcutsOpen] = useShortcutsModal();
 	const { projects } = useProjectsData();
 
@@ -34,7 +32,6 @@ export default function CommandPalette({ children }) {
 		() =>
 			buildCommandActions({
 				navigate,
-				setMode,
 				setShortcutsOpen,
 				handleJumpToSection,
 				copyToClipboard,
@@ -42,7 +39,6 @@ export default function CommandPalette({ children }) {
 			}),
 		[
 			navigate,
-			setMode,
 			setShortcutsOpen,
 			handleJumpToSection,
 			copyToClipboard,
@@ -58,7 +54,7 @@ export default function CommandPalette({ children }) {
 						<div className="kbar-search-box">
 							<KBarSearch
 								className="kbar-search-input"
-								placeholder="Type a command…"
+								placeholder="Search the archive… (books not included)"
 							/>
 						</div>
 						<CommandResults />

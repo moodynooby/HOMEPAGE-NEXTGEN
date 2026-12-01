@@ -1,25 +1,15 @@
-import { Theme } from "@astryxdesign/core/theme";
 import { MotionConfig } from "motion/react";
 import { StrictMode, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
-import "@fontsource/newsreader/400.css";
-import "@fontsource/newsreader/700.css";
-import "@fontsource/newsreader/800.css";
-import "@fontsource/newsreader/400-italic.css";
-import "@fontsource/noto-serif/400.css";
-import "@fontsource/noto-serif/700.css";
-import "@fontsource-variable/work-sans";
-
 import "./index.css";
+import "./theme/ia.css";
 import CommandPalette from "@/components/CommandPalette";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import RouteLoader from "@/components/RouteLoader";
 import { BookmarksContextProvider } from "@/contexts/BookmarksContext";
-import { ThemeContextProvider, useThemeContext } from "@/contexts/ThemeContext";
 import { APP_ROUTES } from "@/routes";
-import { editorialTheme } from "@/theme/astryxTheme";
 
 const AppContent = () => (
 	<BrowserRouter>
@@ -46,23 +36,12 @@ const AppContent = () => (
 	</BrowserRouter>
 );
 
-const AppWithTheme = () => {
-	const { effectiveMode } = useThemeContext();
-	return (
-		<Theme theme={editorialTheme} mode={effectiveMode}>
-			<AppContent />
-		</Theme>
-	);
-};
-
 const root = createRoot(document.getElementById("root"));
 
 root.render(
 	<StrictMode>
-		<ThemeContextProvider>
-			<BookmarksContextProvider>
-				<AppWithTheme />
-			</BookmarksContextProvider>
-		</ThemeContextProvider>
+		<BookmarksContextProvider>
+			<AppContent />
+		</BookmarksContextProvider>
 	</StrictMode>,
 );

@@ -29,14 +29,15 @@ export default class ErrorBoundary extends Component {
 		return (
 			<div className="error-boundary-screen">
 				<div className="error-boundary-card">
-					<div role="alert" className="error-alert mb-4">
+					<div role="alert" className="error-alert">
 						Something went wrong while loading this page.
 					</div>
-					<p className="caption text-secondary mb-6">
+					<p className="caption">
 						Try again first. If the problem persists, reload the page to fetch a
-						fresh application bundle.
+						fresh application bundle. The archive gremlins have been notified
+						and are currently unionizing.
 					</p>
-					<div className="flex gap-3 flex-wrap">
+					<div className="error-boundary-actions">
 						<button
 							type="button"
 							onClick={this.handleRetry}

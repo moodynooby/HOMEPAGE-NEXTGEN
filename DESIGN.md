@@ -1,141 +1,213 @@
-# Design System — "The Editorial Monograph"
+# Design System — "The Personal Archive"
+
+An Internet Archive-inspired system for a personal portfolio: a quiet library on the web, built from paper, ink, plain rules, and an unreasonable belief that everything deserves a permanent link.
+
+> **Not affiliated with the Internet Archive.** The site borrows the *idea* of a public archive — not its identity, wordmark, or data. The original item-page replica now lives outside this repository.
 
 ## 1. Overview & Creative Direction
 
-**North Star: "The Living Archive."**
+**North Star: "A reading room for one person's output."**
 
-The site is a digital broadsheet: a 1920s print-journalism aesthetic translated into a premium portfolio experience. Where modern SaaS leans on cards, shadows, and rounded corners, this system treats the interface as layers of ink-pressed paper — intentional asymmetry, dense information hierarchy, and a type-first editorial grid. The portfolio reads like a curated index of published work rather than a gallery of thumbnails.
+The site is a small, hand-catalogued collection. Pages are records; projects are items; the visual archive is a holdings list; the tech radar is an assessment file. Chrome is a dark library counter (top nav) over a warm paper desk (canvas), with white catalogue cards pinned to it.
 
-Every interaction should feel like an act of curation: authoritative, human, and historically grounded.
+The aesthetic is deliberately institutional, not editorial: Helvetica instead of serifs, thin gray rules instead of shadows, blue links instead of decorative accents, metadata set in monospace. The personality comes from the copy — dry, self-aware notes from a fictional archive that knows it is a personal website.
+
+Three feelings to preserve:
+
+1. **Catalogued, not curated.** Everything is listed, including the failures.
+2. **Utilitarian, not austere.** Dense, readable, and obviously made for use.
+3. **Quietly funny.** Jokes live in notes and metadata, never in the way of the content.
 
 ## 2. Design Principles
 
-1. **Type-first hierarchy** — Solve layout problems with typographic scale before reaching for boxes, fills, or borders.
-2. **Scannability** — The projects ledger is the heart of the portfolio. Content must read in a single left-to-right sweep: title → one-line description → metadata. Consistent left edges beat clever layouts.
-3. **Restraint** — No shadows, no rounded corners, no pure black, no heavy borders. Separation comes from tonal shifts and whitespace.
-4. **Craft** — Paper grain, sepia accents, and a grayscale→color reveal on hover give the archive a tactile, physical quality.
+1. **Records over cards.** Every entry is a row or a boxed record, not a floating marketing tile.
+2. **Rules over shadows.** Structure comes from 1px lines and white surfaces on paper. There is no elevation.
+3. **Metadata is part of the design.** Labels and values are always visible; the archive explains itself.
+4. **Links look like links.** Blue, underlined on hover, never disguised as buttons unless they perform an action.
+5. **Jokes are annotations.** Humour appears in notes, captions, and microcopy. Headings and navigation stay legible and sincere.
 
-## 3. Design Tokens (Astryx Theme)
+## 3. Design Tokens
 
-Palette values are authored once in `src/theme/palette.js`. `scripts/generate-palette-css.js` emits `src/theme/palette.generated.css` before dev/build, which publishes the palette on `:root`; `src/theme/astryxTheme.js` derives the Astryx tokens from the same map and `<Theme>` applies them to its subtree. **Use CSS variables in styles; never hard-code hex outside `src/theme/`.**
+Palette values are authored once in `src/theme/palette.js`. `scripts/generate-palette-css.js` publishes them on `:root` before dev/build, and `src/index.css` maps the legacy names onto the IA tokens the pages actually render. The global site layer, including the chrome, lives in `src/theme/ia.css`.
 
-| Astryx Token | Light | Dark | Usage |
-| --- | --- | --- | --- |
-| `--color-text-primary` | `#38392e` | `#fdffda` | Body ink |
-| `--color-text-secondary` | `#7d5d53` | `#a6827a` | Muted meta, labels |
-| `--color-accent` | `#7d5d53` | `#a6827a` | Sepia; accents, italic years, links, arrows |
-| `--color-background-body` | `#fdffda` | `#282a21` | Parchment canvas / body background |
-| `--color-background-surface` | `#fdffda` | `#282a21` | Card and modal surfaces |
-| `--color-border` | `rgba(56,57,46,.10)` | `rgba(253,255,218,.15)` | The "ghost border" — hairline rules only |
-| `--radius-*` | `0px` | `0px` | 0px corner radius everywhere |
+Rendered site token values:
 
-### Rules
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--color-text-primary` | `#1a1a1a` | Ink |
+| `--color-text-secondary` | `#5a5a56` | Metadata, captions |
+| `--color-accent` | `#33569e` | Links, active states |
+| `--color-background-body` | `#f7f6f2` | Paper canvas |
+| `--color-background-surface` | `#ffffff` | Records, panels |
+| `--color-border` | `#c9c8c2` | The 1px rule |
+| `--color-overlay-hover` | `rgba(26, 26, 26, 0.05)` | Row hover |
+| `--color-overlay-pressed` | `rgba(26, 26, 26, 0.1)` | Keys, pressed states |
 
-- **No pure black.** `#38392e` is the darkest ink — it retains an organic softness that avoids digital eye strain.
-- **The ghost border.** Sectioning uses `--color-border` / `rgba(56,57,46,.10)` (≤15% opacity), never a strong 1px stroke. A boundary should feel like a faint indentation in the paper.
-- **0px radius.** All Astryx radius tokens (`--radius-inner`, `--radius-element`, `--radius-container`, etc.) are locked to `0px`.
-- **Tonal separation.** Use subtle background shifts and ghost borders instead of heavy box shadows or heavy borders.
+Local chrome tokens in `ia.css`:
+
+| Token | Value | Usage |
+| --- | --- | --- |
+| `--ia-chrome` | `#222` | Top navigation, footer |
+| `--ia-chrome-soft` | `#333` | Subnav, mobile menu |
+| `--ia-blue` | `#33569e` | Primary actions, focus |
+| `--ia-category` | `#9d3f6f` | Category labels (muted plum) |
+| `--ia-yellow` | `#f9bf3b` | Archivist's notes, loader bar |
+| `--font-ui` | Helvetica Neue, Helvetica, Arial | All interface and body text |
+| `--font-mono` | SFMono-Regular, ui-monospace, Menlo | Metadata, identifiers, dates |
+
+Rules:
+
+- **No pure black and no gradients.** Ink is `#1a1a1a`; depth comes from white paper on warm paper.
+- **0px radius everywhere.** Square corners are the archive's binding.
+- **One rule weight.** 1px for boundaries, 2px only under a page-level section heading.
+- **Light only.** There is no night mode, theme switcher, or contrast toggle; the archive is a reading room by day.
 
 ## 4. Typography
 
-Three families, loaded via `@fontsource` in `src/main.jsx`. Typography is the primary hierarchy tool.
+Two stacks only: Helvetica for interface and body text, the monospace stack for metadata and identifiers. No serif display type.
 
-| Role | Family | Weights loaded | Usage |
+| Role | Family | Size / weight | Usage |
 | --- | --- | --- | --- |
-| Display / headlines | Newsreader | 400, 700, 800, 400-italic | Masthead, section titles, project titles, italic year medallions |
-| Body | Noto Serif | 400, 700 | Reading text, taglines, README content |
-| Labels / meta | Work Sans Variable | variable | Buttons, captions, overline meta — uppercase with letter-spacing |
+| Page title | Helvetica | `clamp(1.75–2.5rem)` / 700, `-.02em` | Collection title, item title |
+| Section heading | Helvetica | `1.0625–1.25rem` / 700 | "Featured Items", year groups, panels |
+| Body | Helvetica | `0.9375rem` / 400, 1.6 | Descriptions, README |
+| Record title | Helvetica | `1.0625rem` / 600 | Project names, link labels |
+| Metadata | Mono | `0.6875rem` / 400 | Identifiers, dates, counts, labels |
+| Note | Helvetica | `0.75rem` / 400 | Archivist's jokes, warnings |
 
-Typographic roles: Heading tags (`h1`–`h6`) use Newsreader (weights 800/700/700/600, negative letter-spacing on display); body copy uses Noto Serif; buttons, captions, and overline badges use Work Sans.
+Usage notes:
 
-### Usage notes
+- Metadata is **not uppercase**. It is lowercase monospace with a label, the way a finding aid reads.
+- Headings never italicise for style; the only italic is the muted second clause in the landing headline.
+- Body copy is left-aligned. No centered paragraphs.
+- Links inherit blue; section headings stay ink.
 
-- **The masthead** uses Newsreader, centered, flanked by hairline rules above and below.
-- **Meta lines** (category, year, language) are `overline`-style Work Sans: uppercase, `0.68–0.75rem`, letter-spacing `0.12–0.15em`. This is the "classifieds" voice — the contrast to the serif headlines is what makes scanning work.
-- **No center-aligned body text.** Left-align or justify with good hyphenation.
+## 5. Chrome
 
-## 5. Layout & Spacing
+### Top navigation (`Header.jsx`)
 
-- **Spacing scale:** Consistent 8px base rhythm (`0.5rem`, `1rem`, `1.5rem`, `2rem`, `3rem`, etc.). The ledger uses 96px (`6rem`) between year groups, 28px (`1.75rem`) within rows, 32px (`2rem`) between row elements.
-- **Embrace whitespace** at the `20`–`24` spacing levels to let the ink breathe.
-- **Asymmetry is allowed — misalignment is not.** Editorial offsets and centered medallions create character; every list row keeps one consistent left edge for scanning.
+Two dark bands above every page except the replica:
 
-### The Landing Hero & Stats Strip
+1. **Counter bar** (`#222`, 62px): building mark (25×28) + "Manas Doshi" wordmark with `PERSONAL ARCHIVE` micro-label; a 32px white search field with an `All` scope cell that opens the command palette; text links to Projects, Gallery, Directory, Radar; a light `Résumé` button.
+2. **Subnav** (`#333`, 34px): `Archive › Collections` breadcrumb on the left, and the disclaimer "A personal collection. Not affiliated with the Internet Archive." on the right.
 
-- The hero is an **overline dateline** (`MANAS DOSHI · STUDENT · ENGINEER`) above a Newsreader deck — sentence case, one italic accent phrase for contrast. Never an all-caps shout line.
-- Live metrics (repos, stars, users, downloads) render as a **classifieds strip**: a single row between two hairlines, Newsreader values over Work Sans `overline` labels, separated by vertical hairlines. No boxes, no icons, no rounded cards.
-- One source of truth per screen: never show the same metric twice on a page.
+On mobile (<900px): mark + wordmark, search icon, hamburger. The menu opens as full-width 42px rows on `#333` with the IA media glyphs, plus social icons.
 
-### The Project Ledger (signature component)
+Search is a **button disguised as a field**: it looks like the archive's search input, but activating it opens the real command palette. Do not add a second search implementation.
 
-- Full-width rows on desktop, grouped under circular **year medallions** (italic Newsreader year, hairline ring) on a central timeline rule.
-- Each row: entry number (`No. 01`) → square thumbnail (grayscale, colorizes on hover) → Newsreader title → two-line tagline (clamped) → `overline` meta (`CATEGORY · YEAR · LANGUAGE`).
-- Rows are real links (not click-through divs) so keyboard and middle-click behave.
-- Rows are separated by ghost hairlines; hover lifts the row with a subtle `action.hover` background and slides the arrow.
-- On mobile: the timeline and entry numbers disappear, thumbnails shrink, rows stack.
+### Footer (`SiteFooter.jsx`)
 
-### The Article Page (project detail)
+Dark `#222`, four columns: brand + disclaimer + joke, Collections, Finding Aids, Elsewhere, then a mono legal row (`© year`, "Best viewed in any browser. We are a library, not a company."). Every page except the replica ends with it.
 
-- Reads as a newspaper clipping: back-link to the ledger → sepia category overline → Newsreader headline → italic tagline deck → hairline byline rule carrying meta (year · language · stars · users) and actions.
-- README content renders in a measure-limited column (~72ch): links inherit ink with a sepia underline, blockquotes get a ghost left rule, code blocks sit in boxed paper (hairline border, faint tint — never dark-mode-inverted), tables use hairline rules with Work Sans headers.
-- Pagination is a **pager row** ("Previous entry / Next entry") split across the width below a full-width hairline — never floating action buttons.
+## 6. Page Anatomy
 
-## 6. Elevation & Texture
+### Collection page (Home, Projects, Gallery, Directory, Radar)
 
-- **No shadows.** Depth comes from tonal layering (see §3) and, where an element must float, a wide diffused shadow at low opacity is the *only* exception.
-- **Paper grain:** a `noise.webp` texture is blended (`soft-light`) onto the body background.
-- **Vellum effect:** floating surfaces (the app bar) use `background` at ~85% opacity with `backdrop-filter: blur(12px)` so underlying newsprint bleeds through.
-- **Grayscale→color reveal:** project thumbnails render `grayscale(100%) contrast(115%)` and restore full color on hover — a quiet "catalog → artifact" transition.
+```
+dark chrome
+└─ .ia-collection (max 1100)
+   ├─ .ia-collection-hero          white box, 1px rule
+   │  ├─ crumbs: Archive › Collections › <section>
+   │  ├─ grid: title + description  |  Collection metadata (dl, mono)
+   │  └─ .ia-note                   yellow-left-rule archivist's joke
+   ├─ section label / filters / rows
+   └─ SiteFooter
+```
+
+- The hero is the only large white panel at the top; nothing floats.
+- The metadata sidebar is 250px on desktop, stacked on mobile; six fields maximum, identifiers in mono.
+- The note is where the joke goes. One per page. Never inside a heading.
+- Year groups in the project ledger are **2px-underlined headings**, not medallions or a timeline spine.
+
+### Item page (project detail)
+
+```
+crumbs
+H1 project name · category · tagline
+byline (year · language · stars · users) + Source / Add-on actions
+└─ .ia-item-layout: article (minmax 0,1fr) | aside (260px)
+   ├─ "Full text" 2px rule + "README · OCR by a very confident intern"
+   ├─ rendered README / usage chart
+   └─ aside: "Item metadata" dl + source/add-on buttons + note
+pager
+footer
+```
+
+The README is the item's full text, not a blog post: keep the measure near 72ch, preserve the mono code blocks, and let tables scroll.
+
+### The external replica
+
+The item-page replica is maintained outside this repository in a sibling `archive-replica` checkout. It uses IA's real items, tokens, icon font, and layout; nothing in this codebase imports from it.
 
 ## 7. Components
 
 | Component | Rules |
 | --- | --- |
-| **Buttons** | Primary: ink gradient (`primary.main → primary.dark`), sharp corners, no shadow. Secondary: `outline` frame at 20% opacity. Tertiary: text with a hairline underline that expands on hover. |
-| **Cards & lists** | No divider lines between items — separate with whitespace or the ghost border. The ledger row (see §5) is the canonical list item. |
-| **Directory row** | Icon (muted) → name → outward arrow that slides on hover, separated by ghost hairlines. The `/links` page pattern — no gradients, no scale effects. |
-| **Command palette** | Square panel, ink hairline frame, no shadow; active rows get a 2px sepia left rule and square shortcut keys in Work Sans caps. |
-| **Masthead** | Newsreader wordmark over a two-rule dateline: name · date · edition line (`overline`, Work Sans). Navigation is a vellum bar of text buttons with expanding underlines. |
-| **Inputs** | Bottom-only hairline rule; on focus the line shifts to `primary` and the label to sepia. |
-| **Chips** | Work Sans, uppercase, letter-spacing `0.1em`, square corners. |
-| **Links** | Inherit text color, hairline underline offset 4px; underline darkens on hover. |
-| **Colophon footer** | Ghost top rule, `overline` meta left/right (copyright · type credit). No centered shout lines. |
+| **Buttons** | 1px rule, white surface, 13px Helvetica, square. Primary: `--ia-blue` fill, white text, 600. Hover: blue border/text on secondary buttons. Never uppercase. |
+| **Links** | `--color-accent`, no underline at rest, underline on hover with 3px offset. Section headings stay ink. |
+| **Chips / filters** | 12px, square, 1px rule, white; selected = 12% accent tint + accent border/text. Counts inside the label (`Web App · 7`). |
+| **Inputs** | 32–34px tall, white, 1px rule; focus turns the rule blue. Placeholder `--color-text-secondary`. |
+| **Records** | White row, 1px rule, stacked with `-1px` overlap so adjacent rows share a line. 64px white thumbnail plate; title blue; two-line tagline; mono meta. |
+| **Featured items** | 3-column white cards on desktop, 2 on tablet, 1 on mobile. 130px white image plate; no grayscale filter or zoom. Embedded mode: 2-column grid when `embedded` prop is true, with highlighted cards bordered in chart-adopt. |
+| **Gallery** | Tight 10px grid, square cells, 1px rule, no filters; hover shows a pale caption with mediatype + year. Compact grid: when <=3 items, uses compact layout with variable large/tall cards and delayed staggered entrance. |
+| **Panels** | White, 1px rule, 12–20px padding. No shadow, no radius. |
+| **Notes** | 4px yellow left rule, faint yellow wash, 12px text, 1–2 sentences, dry. |
+| **Stats strip** | White strip between rules, divided by 1px cells; value in Helvetica 1.5rem, label in mono. |
+| **Command palette** | White square panel, 1px dark rule, pale search header, 3px accent left rule on the active row. |
+| **Loader** | "Loading page…" + "Retrieving item from the archive. Please do not tap the glass." + yellow bar. |
 
-## 8. Content Guidelines (Portfolio)
+## 8. Voice & Jokes
 
-The design only shines if the content is curated. Follow the content model in [AGENTS.md](./AGENTS.md):
+The archive has a personality: tired, precise, fond of the collection, aware that it is overkill. Jokes must be **annotations**, not interruptions.
 
-- **Taglines** are the most-scanned text on the page — one plain-language sentence about *what the project is*, ≤ ~110 chars, no markdown, no "click here."
-- **Categories** are a closed set: `Web App`, `Browser Extension`, `Game`, `AI Tool`, `Computer Vision`.
-- **Thumbnails** should be square logos/icons that read at 88px on a light plate.
-- **Asset URLs** (READMEs, thumbnails) track each repo's **default branch**, so the site always shows the latest content. Update `githubImg`/`githubContentPath` if a file is ever moved or renamed.
+Rules:
 
-## 9. Accessibility & Performance
+- **One joke per page**, in the note, footer, empty state, or a microcopy line. Never in a navigation label or a primary heading.
+- **Deadpan, not wacky.** "Metadata incomplete" is funnier than "LOL oops".
+- **Self-deprecating, never customer-hostile.** The joke targets the archive, the projects, or the process — not the reader.
+- **Archival vocabulary:** holdings, accession, finding aid, reading room, catalogued, digitized, item, collection, permanent link, OCR, metadata.
+- **Never claim IA affiliation.** Every chrome/footer disclaimer stays. Do not use IA's wordmark or logo for the site brand; only the replica uses the real marks.
+- **Keep the facts.** Project names, stars, users, dates, and links are real; jokes wrap them, never replace them.
 
-- Ink-on-parchment contrast meets WCAG AA in both themes; hover is always an *enhancement*, never the only signal (rows remain clickable and visually distinct).
-- All images carry `alt` text; thumbnails are `loading="lazy"`.
-- Typography is fontsource-subsetted; the build splits vendor chunks and lazy-loads routes.
-- Preserve existing motion patterns (`motion` + `whileInView`) — animations are entrance-only and subtle; don't add continuous or looping motion.
+Approved examples:
 
-## 10. Do's and Don'ts
+- "Some still compile. Most are preserved in their natural habitat: a repository nobody has opened since 2023."
+- "The Hold ring is not a failure. It is a retirement home with excellent Wi-Fi."
+- "Digitized at 300 dpi by a scanner that has seen things."
+- "This item is available for reading. Whether it still runs is a separate collection."
+- "We are not responsible for the content of external sites. We are barely responsible for the content of this one."
 
-**Do:**
-- Solve layout with type scale first; use whitespace (`20`–`24`) generously.
-- Keep list content left-aligned and consistent for fast scanning.
-- Use palette tokens and the ghost-border `divider` everywhere.
+## 9. Motion
 
-**Don't:**
-- Rounded corners (`0px` is absolute — it preserves the cut-paper aesthetic).
-- Heavy shadows, pure black (`#000000`), or center-aligned body text.
-- Strong 1px borders for sectioning — use tonal shifts or the 10–15% ghost border.
-- Add container chrome around content the type hierarchy can carry alone.
+- Entrance-only fades with small (8–16px) rises, 0.4–0.6s, `once: true`.
+- No parallax, tickers, marquees, hover bounce, or continuous loops.
+- `prefers-reduced-motion` disables all transforms and leaves static content.
+- Hover is an enhancement: every row is a real link and fully usable without it.
 
-**Never (the generated-look ban list):**
-- **Scrolling tickers or marquees of self-metrics.** Stats live in one static classifieds strip; a site congratulating itself in an infinite loop is the loudest "auto-generated" signal there is.
-- **Glassmorphism on gradients** — translucent chips, blurred pills, or white-on-gradient text with shadows. If a surface needs `rgba(255,255,255,0.1)` + blur, the surface is wrong.
-- **Floating action buttons** for navigation. Wayfinding is typographic (pager rows, back links), never orphaned circles in corners.
-- **Full-screen gradient backgrounds** as page chrome. The parchment is the background; gradients exist only inside primary buttons.
-- **Icons standing in for headings** (a pin before "Featured Projects") and **emoji as icon substitutes**. Hierarchy is type; icons are functional only.
-- **Filler metadata** — meaningless badges ("DEV"), fake coordinates, decorative status dots. Every label must inform.
-- **Hover-only content that can never fire** — verify selectors actually match (no invented class names like `.motion-box`); captions must be reachable by real hover/focus states.
-- **Hard-coded hex outside `src/theme/`.** Components read tokens and CSS variables only; scrims behind modals are the sole exception.
+## 10. Accessibility & Performance
+
+- Ink on paper (`#1a1a1a` on `#ffffff`) meets WCAG AA; metadata is `#5a5a56` on paper.
+- Focus is a 2px current-color outline with 2px offset; inputs additionally turn their rule blue.
+- The dark chrome has fixed contrast: `#d8d8d8` on `#222`.
+- Images carry `alt`, thumbnails are lazy, icons are decorative (`aria-hidden`) or labelled buttons.
+- Routes are code-split; the replica's icon font is local; no third-party UI kit is used for site chrome.
+- Keep the existing storage keys, command palette, bookmarks, and tests intact when restyling.
+
+## 11. Do's and Don'ts
+
+**Do**
+
+- Put records in white boxes on the paper canvas, separated by 1px rules.
+- Use the mono stack for anything that acts as an identifier or a count.
+- Keep navigation dark, content light, and links blue.
+- Let a single dry note carry the page's humour.
+- Reuse `CollectionHeader`, `Header`, `SiteFooter`, `.ia-collection`, and `.ia-note` across pages.
+
+**Don't**
+
+- Add serif headlines, sepia accents, paper grain, or "editorial" medallions to the site pages.
+- Use shadows, rounded corners, glassmorphism, gradients, or floating action buttons.
+- Uppercase every label or letter-space body text.
+- Turn the jokes into the interface, or put more than one per page.
+- Copy IA's wordmark or branding for the personal site.
+- Import styles or assets from the external replica checkout.
