@@ -3,7 +3,7 @@
  *
  * An Internet Archive-inspired system: plain ink, library blue links, and
  * honest 1px rules. Light only, like the archive it imitates. The generated
- * :root layer publishes these values for the site tokens in index.css.
+ * :root layer publishes these values for the site tokens in theme/ia.css.
  */
 
 export const PALETTE = {
