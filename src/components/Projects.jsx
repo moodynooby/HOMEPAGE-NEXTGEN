@@ -28,7 +28,7 @@ export default function Projects({ showAppBar = true }) {
 
 	if (loadError) {
 		return (
-			<div className="editorial-container" style={{ padding: "3rem 20px" }}>
+			<div className="ia-container error-screen">
 				<div className="alert alert-error">
 					{loadError} The finding aid is temporarily unavailable. Please ask a
 					librarian; there is no librarian.
@@ -47,14 +47,7 @@ export default function Projects({ showAppBar = true }) {
 	return (
 		<div className="ia-page-shell">
 			{showAppBar && <Header />}
-			<main
-				id="main-content"
-				style={{
-					paddingTop: showAppBar ? "22px" : 0,
-					paddingBottom: "28px",
-					minHeight: "70vh",
-				}}
-			>
+			<main id="main-content" className="projects-page">
 				<div className="ia-collection">
 					<motion.div
 						initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}

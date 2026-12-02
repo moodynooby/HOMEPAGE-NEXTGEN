@@ -8,14 +8,13 @@ export const cld = new Cloudinary({
 	cloud: { cloudName },
 });
 
-export const fullImage = (publicId) =>
+export const fullImageUrl = (publicId) =>
 	cld
 		.image(publicId)
 		.resize(fill().width(1920).height(1080))
 		.delivery(format("auto"))
-		.delivery(quality("auto"));
-
-export const fullImageUrl = (publicId) => fullImage(publicId).toURL();
+		.delivery(quality("auto"))
+		.toURL();
 
 export const thumbnailImage = (publicId, width, height) =>
 	cld
@@ -29,7 +28,7 @@ export const videoUrl = (publicId) =>
 	cld.video(publicId).delivery(format("mp4")).toURL();
 
 // Requires "Resource List" to be enabled in Cloudinary Security settings.
-export async function fetchResourcesByTag(tag, resourceType = "image") {
+async function fetchResourcesByTag(tag, resourceType = "image") {
 	try {
 		const response = await fetch(
 			`https://res.cloudinary.com/${cloudName}/${resourceType}/list/${tag}.json`,

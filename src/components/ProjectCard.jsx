@@ -54,8 +54,8 @@ export default function ProjectCard({
 		Date.now() - new Date(health.pushed_at).getTime() <
 			ACTIVE_PROJECT_WINDOW_MS;
 	const statusColor = isRecent
-		? "var(--color-status-active)"
-		: "var(--color-status-maintenance)";
+		? "var(--ia-green)"
+		: "var(--ia-status-maintenance)";
 	const statusLabel = isRecent ? "Active" : "Maintenance";
 	return (
 		<motion.div
@@ -83,13 +83,10 @@ export default function ProjectCard({
 					<h5 className="ledger-title">
 						{project.githubName}
 						{health && (
-							<span
-								title={statusLabel}
-								style={{ display: "inline-flex", alignItems: "center" }}
-							>
+							<span title={statusLabel} className="ledger-status">
 								<span
 									className="status-dot"
-									style={{ backgroundColor: statusColor }}
+									style={{ "--accent": statusColor }}
 								/>
 							</span>
 						)}
@@ -105,17 +102,13 @@ export default function ProjectCard({
 						</span>
 						{project.stars > 0 && (
 							<span className="ledger-meta-item">
-								<Star size={12} strokeWidth={1.5} color="var(--color-accent)" />
+								<Star size={12} strokeWidth={1.5} color="var(--ia-link)" />
 								<span>{project.stars}</span>
 							</span>
 						)}
 						{project.addonMetadata && (
 							<span className="ledger-meta-item">
-								<Download
-									size={12}
-									strokeWidth={1.5}
-									color="var(--color-accent)"
-								/>
+								<Download size={12} strokeWidth={1.5} color="var(--ia-link)" />
 								<span>
 									{project.addonMetadata.averageDailyUsers.toLocaleString()}{" "}
 									{project.addonMetadata.averageDailyUsers === 1

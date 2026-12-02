@@ -13,7 +13,7 @@ export default function RouteLoader() {
 			aria-label="Loading page"
 			className="route-loader-screen"
 		>
-			<span className="overline">Loading page…</span>
+			<span className="ia-meta">Loading page…</span>
 			<span className="route-loader-joke">
 				Retrieving item from the archive. Please do not tap the glass.
 			</span>

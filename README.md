@@ -9,16 +9,15 @@ pnpm install
 pnpm dev
 ```
 
-`pnpm dev` regenerates `src/theme/palette.generated.css` from `src/theme/palette.js`, then starts Vite on port 5173.
+`pnpm dev` starts Vite on port 5173.
 
 ## Commands
 
 | Command | Purpose |
 | --- | --- |
 | `pnpm dev` | Dev server (port 5173) |
-| `pnpm build` | Production build to `dist/` (regenerates palette CSS first) |
+| `pnpm build` | Production build to `dist/` |
 | `pnpm run preview` | Serve the built output |
-| `pnpm generate:palette` | Regenerate the palette CSS only |
 | `pnpm test` | Vitest suite |
 | `pnpm lint` | Biome lint + format (auto-fix) |
 | `pnpm typecheck` | `tsc --noEmit` |
@@ -38,5 +37,5 @@ The pre-commit hook runs lint, typecheck and tests.
 ## Where things live
 
 - **Portfolio content** — `src/content/*.json`. Add projects to `projects.json`; the UI is a thin layer over this data. See [AGENTS.md](./AGENTS.md) for the content model.
-- **Design rules** — [DESIGN.md](./DESIGN.md). Palette values are authored once in `src/theme/palette.js`; a build step emits CSS custom properties, which `src/index.css` maps onto the IA tokens the pages render.
+- **Design rules** — [DESIGN.md](./DESIGN.md). Tokens live in the `:root` block of `src/theme/ia.css`; components reference them with `var(--ia-*)`. A test enforces that no colour literal exists outside that block.
 - **Data/state logic** — `src/hooks/`. Components in `src/components/` are mostly presentation; page-level components orchestrate hooks and presentational pieces.

@@ -5,11 +5,11 @@ import useProjectsData from "@/hooks/useProjectsData";
 import { fetchRepoReleases } from "@/utils/githubUtils";
 
 const PROJECT_COLORS = [
-	"var(--color-chart-adopt)",
-	"var(--color-chart-trial)",
-	"var(--color-chart-assess)",
-	"var(--color-chart-hold)",
-	"var(--color-accent)",
+	"var(--ia-green)",
+	"var(--ia-chart-trial)",
+	"var(--ia-chart-assess)",
+	"var(--ia-chart-hold)",
+	"var(--ia-link)",
 ];
 
 function parseReleaseBody(body) {

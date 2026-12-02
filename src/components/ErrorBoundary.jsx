@@ -32,7 +32,7 @@ export default class ErrorBoundary extends Component {
 					<div role="alert" className="error-alert">
 						Something went wrong while loading this page.
 					</div>
-					<p className="caption">
+					<p className="ia-meta">
 						Try again first. If the problem persists, reload the page to fetch a
 						fresh application bundle. The archive gremlins have been notified
 						and are currently unionizing.
@@ -48,7 +48,7 @@ export default class ErrorBoundary extends Component {
 						<button
 							type="button"
 							onClick={this.handleReload}
-							className="btn btn-outline"
+							className="btn btn-outlined"
 						>
 							Reload page
 						</button>

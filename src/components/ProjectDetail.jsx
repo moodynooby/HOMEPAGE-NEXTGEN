@@ -294,7 +294,7 @@ export default function ProjectDetail() {
 									</a>{" "}
 									· {repoStats?.year || "undated"}
 								</p>
-								<p className="ia-note" style={{ marginTop: "10px" }}>
+								<p className="ia-note note--inset">
 									This item is available for reading. Whether it still runs is a
 									separate collection.
 								</p>
@@ -302,7 +302,7 @@ export default function ProjectDetail() {
 						</aside>
 					</div>
 
-					<div style={{ marginTop: "24px" }}>
+					<div className="item-pager">
 						<ProjectPager prevProject={prevProject} nextProject={nextProject} />
 					</div>
 				</main>
@@ -311,19 +311,7 @@ export default function ProjectDetail() {
 			<SiteFooter />
 
 			{snackbarOpen && (
-				<div
-					style={{
-						position: "fixed",
-						bottom: "24px",
-						right: "24px",
-						background: "var(--color-text-primary)",
-						color: "var(--color-background-surface)",
-						padding: "10px 16px",
-						fontSize: "0.8125rem",
-						fontFamily: "var(--font-ui)",
-						zIndex: 9999,
-					}}
-				>
+				<div className="snackbar" role="status">
 					Item link copied. The archive remembers.
 				</div>
 			)}

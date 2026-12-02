@@ -1,4 +1,5 @@
 import PropTypes from "prop-types";
+import { Fragment } from "react";
 import { Link } from "react-router-dom";
 
 export default function CollectionHeader({
@@ -31,10 +32,10 @@ export default function CollectionHeader({
 						<h2 className="ia-collection-aside__title">Collection metadata</h2>
 						<dl className="ia-meta-list">
 							{meta.map((item) => (
-								<div key={item.label} style={{ display: "contents" }}>
+								<Fragment key={item.label}>
 									<dt>{item.label}</dt>
 									<dd>{item.value}</dd>
-								</div>
+								</Fragment>
 							))}
 						</dl>
 					</aside>

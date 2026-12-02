@@ -52,7 +52,7 @@ export default function LinkTree() {
 				}
 			>
 				{linksOnly && (
-					<p className="ia-crumbs" style={{ marginBottom: "16px" }}>
+					<p className="ia-crumbs link-tree__crumbs">
 						<Link to="/">← Archive</Link>
 					</p>
 				)}

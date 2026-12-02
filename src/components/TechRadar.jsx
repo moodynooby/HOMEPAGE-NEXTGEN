@@ -12,10 +12,10 @@ const RADAR_SIZE = 800;
 const CENTER = RADAR_SIZE / 2;
 
 const RING_CONFIG = [
-	{ radius: 110, color: "var(--color-chart-adopt)" },
-	{ radius: 190, color: "var(--color-chart-trial)" },
-	{ radius: 270, color: "var(--color-chart-assess)" },
-	{ radius: 350, color: "var(--color-chart-hold)" },
+	{ radius: 110, color: "var(--ia-green)" },
+	{ radius: 190, color: "var(--ia-chart-trial)" },
+	{ radius: 270, color: "var(--ia-chart-assess)" },
+	{ radius: 350, color: "var(--ia-chart-hold)" },
 ];
 
 const QUAD_ANGLES = [
@@ -124,32 +124,12 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 	const content = (
 		<div className="flex flex-col gap-6 w-full">
 			{/* Top Toolbar / Filter Controls */}
-			<div
-				style={{
-					display: "flex",
-					justifyContent: "space-between",
-					alignItems: "center",
-					flexWrap: "wrap",
-					gap: "1rem",
-					borderBottom: "1px solid var(--color-border)",
-					paddingBottom: "1rem",
-				}}
-			>
-				<div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+			<div className="radar-toolbar">
+				<div className="radar-chips">
 					<button
 						type="button"
 						onClick={() => setSelectedQuadrant("All")}
-						className="chip"
-						style={{
-							borderColor:
-								selectedQuadrant === "All"
-									? "var(--color-text-primary)"
-									: "var(--color-border)",
-							backgroundColor:
-								selectedQuadrant === "All"
-									? "var(--color-overlay-hover)"
-									: "transparent",
-						}}
+						className={`chip${selectedQuadrant === "All" ? " chip--active" : ""}`}
 					>
 						All Quadrants
 					</button>
@@ -158,24 +138,14 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 							key={q}
 							type="button"
 							onClick={() => setSelectedQuadrant(q)}
-							className="chip"
-							style={{
-								borderColor:
-									selectedQuadrant === q
-										? "var(--color-text-primary)"
-										: "var(--color-border)",
-								backgroundColor:
-									selectedQuadrant === q
-										? "var(--color-overlay-hover)"
-										: "transparent",
-							}}
+							className={`chip${selectedQuadrant === q ? " chip--active" : ""}`}
 						>
 							{q}
 						</button>
 					))}
 				</div>
 
-				<span className="editorial-meta text-secondary">
+				<span className="ia-meta text-secondary">
 					{visibleBlips.length} Technologies
 				</span>
 			</div>
@@ -194,7 +164,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 								cy={CENTER}
 								r={ring.radius}
 								fill="none"
-								stroke="var(--color-border)"
+								stroke="var(--ia-rule)"
 								strokeWidth="1"
 								strokeDasharray="4 4"
 							/>
@@ -205,7 +175,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 							y1={0}
 							x2={CENTER}
 							y2={RADAR_SIZE}
-							stroke="var(--color-border)"
+							stroke="var(--ia-rule)"
 							strokeWidth="1.5"
 						/>
 						<line
@@ -213,7 +183,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 							y1={CENTER}
 							x2={RADAR_SIZE}
 							y2={CENTER}
-							stroke="var(--color-border)"
+							stroke="var(--ia-rule)"
 							strokeWidth="1.5"
 						/>
 
@@ -228,7 +198,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 									y={y}
 									textAnchor="middle"
 									dominantBaseline="central"
-									fill="var(--color-text-secondary)"
+									fill="var(--ia-ink-soft)"
 									fontSize="14"
 									fontWeight="600"
 									letterSpacing="0.08em"
@@ -244,7 +214,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 								key={ring.name}
 								x={CENTER + 6}
 								y={CENTER - ring.radius + 16}
-								fill="var(--color-text-secondary)"
+								fill="var(--ia-ink-soft)"
 								fontSize="10"
 								fontWeight="600"
 								letterSpacing="0.1em"
@@ -277,21 +247,15 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 								>
 									<circle
 										r={isActive ? 12 : 8}
-										fill={
-											rings[blip.rIndex]?.color || "var(--color-chart-adopt)"
-										}
-										stroke="var(--color-background-surface)"
+										fill={rings[blip.rIndex]?.color || "var(--ia-green)"}
+										stroke="var(--ia-surface)"
 										strokeWidth={2}
 									/>
 									<text
 										y={20}
 										textAnchor="middle"
 										fontSize="12"
-										fill={
-											isActive
-												? "var(--color-text-primary)"
-												: "var(--color-text-secondary)"
-										}
+										fill={isActive ? "var(--ia-ink)" : "var(--ia-ink-soft)"}
 										fontWeight={isActive ? "bold" : "normal"}
 									>
 										{blip.name}
@@ -310,16 +274,15 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 									<h3 className="mb-1">{activeBlip.name}</h3>
 									<div className="flex items-center gap-2 flex-wrap mb-2">
 										<span
-											className="badge"
+											className="badge badge--ring"
 											style={{
-												borderColor:
-													rings[activeBlip.rIndex]?.color ||
-													"var(--color-chart-adopt)",
+												"--accent":
+													rings[activeBlip.rIndex]?.color || "var(--ia-green)",
 											}}
 										>
 											{activeBlip.ring}
 										</span>
-										<span className="editorial-meta text-accent">
+										<span className="ia-meta text-accent">
 											{activeBlip.quadrant}
 										</span>
 										{activeBlip.source === "github" && (
@@ -329,7 +292,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 								</div>
 							</div>
 
-							<p className="caption text-secondary mb-3">
+							<p className="ia-meta text-secondary mb-3">
 								Quadrant: {activeBlip.quadrant} | Ring: {activeBlip.ring}
 							</p>
 							<p className="font-body mb-4">
@@ -363,7 +326,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 											<li key={proj}>
 												<Link
 													to={`/projects/${proj}`}
-													className="caption underline"
+													className="ia-meta underline"
 												>
 													{proj}
 												</Link>
@@ -374,17 +337,14 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 							)}
 						</div>
 					) : (
-						<div className="flex flex-col items-center justify-center radar-placeholder text-center p-4">
-							<p className="editorial-meta mb-2">
+						<div className="flex flex-col items-center justify-center radar-placeholder text-center">
+							<p className="ia-meta mb-2">
 								{positionedBlips.length} Technologies Indexed
 							</p>
-							<p className="caption text-secondary italic mb-4">
+							<p className="ia-meta text-secondary italic mb-4">
 								Hover or click a blip to see details
 							</p>
-							<p
-								className="editorial-body text-secondary"
-								style={{ fontSize: "0.85rem", maxWidth: "280px" }}
-							>
+							<p className="ia-body text-secondary radar-placeholder__note">
 								Derived dynamically from GitHub repository languages and topics.
 							</p>
 						</div>
@@ -398,11 +358,7 @@ export default function TechRadar({ onActiveBlipChange, showAppBar = false }) {
 		return (
 			<div className="ia-page-shell">
 				<Header />
-				<main
-					id="main-content"
-					className="ia-collection"
-					style={{ paddingBottom: "30px" }}
-				>
+				<main id="main-content" className="ia-collection radar-page">
 					<CollectionHeader
 						eyebrow="Tech Radar"
 						title="Tech Stack Radar"

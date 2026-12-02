@@ -12,7 +12,7 @@ import { APP_ROUTES } from "@/routes";
 
 const AppContent = () => (
 	<BrowserRouter>
-		<MotionConfig>
+		<MotionConfig reducedMotion="user">
 			<CommandPalette>
 				<ErrorBoundary>
 					<Suspense fallback={<RouteLoader />}>

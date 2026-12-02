@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import useProjectsData from "@/hooks/useProjectsData";
 
-export const RADAR_RINGS = ["Adopt", "Trial", "Assess", "Hold"];
+const RADAR_RINGS = ["Adopt", "Trial", "Assess", "Hold"];
 export const RADAR_QUADRANTS = [
 	"Languages",
 	"Frontend/UI",

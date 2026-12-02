@@ -58,11 +58,7 @@ export default function Gallery({ limit, showAppBar = true }) {
 	}, [limit]);
 
 	if (loading) {
-		return (
-			<p className="editorial-meta" style={{ padding: "1.5rem 0" }}>
-				Loading digitized media…
-			</p>
-		);
+		return <p className="ia-meta gallery-loading">Loading digitized media…</p>;
 	}
 
 	const isCompactGrid = media.length > 0 && media.length <= 3;
@@ -119,7 +115,7 @@ export default function Gallery({ limit, showAppBar = true }) {
 						)}
 
 						<div className="gallery-caption">
-							<span className="overline">
+							<span className="ia-meta">
 								{item.resource_type === "video"
 									? "Moving image"
 									: "Still image"}
