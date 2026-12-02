@@ -50,9 +50,6 @@
 
 	color-scheme: light;
 	font-family: var(--ia-font);
-	font-synthesis: none;
-	text-rendering: optimizeLegibility;
-	-webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -107,22 +104,6 @@ a:hover {
 :focus-visible {
 	outline: 2px solid var(--ia-link);
 	outline-offset: 2px;
-}
-
-button,
-a {
-	-webkit-tap-highlight-color: transparent;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	*,
-	*::before,
-	*::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		scroll-behavior: auto !important;
-		transition-duration: 0.01ms !important;
-	}
 }
 
 h1,
@@ -1290,13 +1271,13 @@ select:focus,
 }
 
 .readme-content :not(pre) > code {
-	background: var(--ia-field, #f5f5f7);
-	border: 1px solid var(--ia-rule-faint, #e6e6e6);
+	background: var(--ia-field);
+	border: 1px solid var(--ia-rule-faint);
 	padding: 1px 4px;
 }
 
 .readme-content pre {
-	background: var(--ia-field, #f5f5f7);
+	background: var(--ia-field);
 	border: 1px solid var(--ia-rule);
 	padding: 12px 14px;
 	margin: 1em 0;
@@ -1475,7 +1456,7 @@ select:focus,
 
 .error-alert {
 	padding: 10px 12px;
-	border-left: 4px solid var(--ia-danger, #d0021b);
+	border-left: 4px solid var(--ia-danger);
 	background: color-mix(in srgb, #b3261e 7%, var(--ia-surface));
 	color: var(--ia-ink);
 	font-weight: 600;
@@ -1517,12 +1498,6 @@ select:focus,
 
 	50% {
 		opacity: 0.5;
-	}
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.skeleton {
-		animation: none;
 	}
 }
 
@@ -1585,7 +1560,7 @@ select:focus,
 	}
 
 	.ia-item-layout {
-		grid-template-columns: 1fr;
+		grid-template-columns: minmax(0, 1fr);
 		gap: 18px;
 	}
 
@@ -2083,7 +2058,7 @@ select:focus,
 	gap: 24px;
 	flex-wrap: wrap;
 	padding-top: 16px;
-	border-top: 1px solid var(--ia-rule-faint, #e6e6e6);
+	border-top: 1px solid var(--ia-rule-faint);
 }
 
 .ia-hero__stat-value {
@@ -2114,7 +2089,7 @@ select:focus,
 
 .ia-section {
 	padding: 24px 0;
-	border-top: 1px solid var(--ia-rule-faint, #e6e6e6);
+	border-top: 1px solid var(--ia-rule-faint);
 }
 
 .ia-section-note {
@@ -2143,7 +2118,7 @@ select:focus,
 	color: var(--ia-ink);
 	margin: 0;
 	padding-bottom: 6px;
-	border-bottom: 1px solid var(--ia-rule, #ccc);
+	border-bottom: 1px solid var(--ia-rule);
 }
 
 .ia-section-body {
